@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adrian Charania’s 2026 Draft Position Rankings</title>
+    <meta
+      name="description"
+      content="Top 5 prospects at each position — 2026 draft position rankings by Adrian Charania."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Bebas Neue"', "sans-serif"],
+              sans: ['Inter', "system-ui", "sans-serif"],
+              serif: ['Newsreader', "Georgia", "serif"],
+            },
+            colors: {
+              ink: "#0f1114",
+              muted: "#4b5563",
+              paper: "#f8f9fb",
+              line: "#e5e7eb",
+              accent: "#c8102e",
+              "accent-dark": "#9e0c24",
+            },
+            boxShadow: {
+              card: "0 4px 6px -1px rgb(15 17 20 / 0.06), 0 10px 20px -4px rgb(15 17 20 / 0.08)",
+              "card-hover":
+                "0 8px 12px -2px rgb(15 17 20 / 0.08), 0 20px 32px -8px rgb(15 17 20 / 0.12)",
+              featured:
+                "0 0 0 1px rgb(200 16 46 / 0.35), 0 12px 28px -6px rgb(200 16 46 / 0.2), 0 24px 48px -12px rgb(15 17 20 / 0.15)",
+            },
+            animation: {
+              "fade-up": "fadeUp 0.55s ease-out both",
+            },
+            keyframes: {
+              fadeUp: {
+                "0%": { opacity: "0", transform: "translateY(12px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .motion-safe\:animate-fade-up {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased">
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel" data-presets="react">
+      const { useMemo } = React;
+
+      /** Swap these URLs for real headshots when available */
+      function placeholderImage(seed, w = 400, h = 400) {
+        const s = encodeURIComponent(seed);
+        return `https://picsum.photos/seed/${s}/${w}/${h}`;
+      }
+
+      const POSITION_SECTIONS = [
+        {
+          id: "qb",
+          label: "QB",
+          title: "Quarterbacks",
+          intro:
+            "The 2026 class blends pocket poise and playmaking—here are the five signal-callers I trust most on the board right now.",
+          players: [
+            {
+              rank: 1,
+              name: "Fernando Mendoza",
+              school: "Indiana",
+              position: "QB",
+              imageUrl: placeholderImage("ac-mendoza-qb"),
+              blurb:
+                "Calm operator with layered throws and the timing to keep chains moving in critical moments.",
+              tag: "Clutch Operator",
+            },
+            {
+              rank: 2,
+              name: "Ty Simpson",
+              school: "Alabama",
+              position: "QB",
+              imageUrl: placeholderImage("ac-simpson-qb"),
+              blurb:
+                "Quick processor who wins with anticipation and a confident arm through tight windows.",
+              tag: "Processing Speed",
+            },
+            {
+              rank: 3,
+              name: "Carson Beck",
+              school: "Miami",
+              position: "QB",
+              imageUrl: placeholderImage("ac-beck-qb"),
+              blurb:
+                "Accurate passer with poise and rhythm from the pocket; throws with touch when the lane opens.",
+              tag: "Pocket Poise",
+            },
+            {
+              rank: 4,
+              name: "Drew Allar",
+              school: "Penn State",
+              position: "QB",
+              imageUrl: placeholderImage("ac-allar-qb"),
+              blurb:
+                "Big arm talent who can drive the ball vertically and stress safeties with velocity.",
+              tag: "Big Arm",
+            },
+            {
+              rank: 5,
+              name: "Cole Payton",
+              school: "NDSU",
+              position: "QB",
+              imageUrl: placeholderImage("ac-payton-qb"),
+              blurb:
+                "Winner’s profile with command of the offense and the mobility to extend when structure breaks.",
+              tag: "Command + Mobility",
+            },
+          ],
+        },
+        {
+          id: "rb",
+          label: "RB",
+          title: "Running Backs",
+          intro:
+            "Explosive runners and patient grinders headline this group—five backs who can tilt field position in a hurry.",
+          players: [
+            {
+              rank: 1,
+              name: "Jeremiyah Love",
+              school: "Notre Dame",
+              position: "RB",
+              imageUrl: placeholderImage("ac-love-rb"),
+              blurb:
+                "Dynamic runner with burst and game-breaking upside when he sees daylight at the second level.",
+              tag: "Explosive",
+            },
+            {
+              rank: 2,
+              name: "Jadarian Price",
+              school: "Notre Dame",
+              position: "RB",
+              imageUrl: placeholderImage("ac-price-rb"),
+              blurb:
+                "Vision-heavy runner who presses creases and finishes with balance through contact.",
+              tag: "Vision",
+            },
+            {
+              rank: 3,
+              name: "Emmett Johnson",
+              school: "Nebraska",
+              position: "RB",
+              imageUrl: placeholderImage("ac-johnson-rb"),
+              blurb:
+                "Patient footwork behind the line with a sudden second gear when the lane declares.",
+              tag: "Patience + Burst",
+            },
+            {
+              rank: 4,
+              name: "Jonah Coleman",
+              school: "Washington",
+              position: "RB",
+              imageUrl: placeholderImage("ac-coleman-rb"),
+              blurb:
+                "Versatile weapon who can win on perimeter screens and grind between the tackles.",
+              tag: "Versatile",
+            },
+            {
+              rank: 5,
+              name: "Nicholas Singleton",
+              school: "Penn State",
+              position: "RB",
+              imageUrl: placeholderImage("ac-singleton-rb"),
+              blurb:
+                "Power runner with long speed—contact balance shows up when linebackers meet him in the hole.",
+              tag: "Power Runner",
+            },
+          ],
+        },
+        {
+          id: "wr",
+          label: "WR",
+          title: "Wide Receivers",
+          intro:
+            "Separation, speed, and contested reliability define this top five—wideouts built for modern passing trees.",
+          players: [
+            {
+              rank: 1,
+              name: "Jordyn Tyson",
+              school: "ASU",
+              position: "WR",
+              imageUrl: placeholderImage("ac-tyson-wr"),
+              blurb:
+                "Vertical threat who tracks the deep ball and stacks corners with late acceleration.",
+              tag: "Vertical Threat",
+            },
+            {
+              rank: 2,
+              name: "Carnell Tate",
+              school: "OSU",
+              position: "WR",
+              imageUrl: placeholderImage("ac-tate-wr"),
+              blurb:
+                "Strong hands at the catch point with the frame to box out and win through traffic.",
+              tag: "Contested Catch",
+            },
+            {
+              rank: 3,
+              name: "Makai Lemon",
+              school: "USC",
+              position: "WR",
+              imageUrl: placeholderImage("ac-lemon-wr"),
+              blurb:
+                "Smooth route runner who can separate at all three levels and create after the catch.",
+              tag: "YAC Artist",
+            },
+            {
+              rank: 4,
+              name: "Denzel Boston",
+              school: "Washington",
+              position: "WR",
+              imageUrl: placeholderImage("ac-boston-wr"),
+              blurb:
+                "Size-speed profile that stresses matchups on isolation routes and in the red zone.",
+              tag: "Matchup Size",
+            },
+            {
+              rank: 5,
+              name: "Omar Cooper Jr",
+              school: "Indiana",
+              position: "WR",
+              imageUrl: placeholderImage("ac-cooper-wr"),
+              blurb:
+                "Polished separator with crisp stems and the detail work to win on timing concepts.",
+              tag: "Route Technician",
+            },
+          ],
+        },
+        {
+          id: "te",
+          label: "TE",
+          title: "Tight Ends",
+          intro:
+            "This tight end tier blends inline toughness with pass-catching upside—five prospects who can move the sticks.",
+          players: [
+            {
+              rank: 1,
+              name: "Kenyon Sadiq",
+              school: "Oregon",
+              position: "TE",
+              imageUrl: placeholderImage("ac-sadiq-te"),
+              blurb:
+                "Versatile tight end with strong mismatch potential when flexed or attached to the core.",
+              tag: "Mismatch",
+            },
+            {
+              rank: 2,
+              name: "Eli Stowers",
+              school: "Vanderbilt",
+              position: "TE",
+              imageUrl: placeholderImage("ac-stowers-te"),
+              blurb:
+                "Athletic pass catcher who wins in space and can stress linebackers on seam routes.",
+              tag: "Athletic",
+            },
+            {
+              rank: 3,
+              name: "Michael Trigg",
+              school: "Baylor",
+              position: "TE",
+              imageUrl: placeholderImage("ac-trigg-te"),
+              blurb:
+                "Red-zone weapon with reliable hands and the body control to finish through contact.",
+              tag: "Red Zone",
+            },
+            {
+              rank: 4,
+              name: "Max Klare",
+              school: "OSU",
+              position: "TE",
+              imageUrl: placeholderImage("ac-klare-te"),
+              blurb:
+                "Inline-friendly prospect who brings blocking temperament without sacrificing receiving feel.",
+              tag: "Inline Edge",
+            },
+            {
+              rank: 5,
+              name: "Oscar Delp",
+              school: "Georgia",
+              position: "TE",
+              imageUrl: placeholderImage("ac-delp-te"),
+              blurb:
+                "Hands-first receiver at the position with savvy stems to uncover against zone.",
+              tag: "Hands + Savvy",
+            },
+          ],
+        },
+      ];
+
+      function PlayerCard({ player, sectionId, index }) {
+        const featured = player.rank === 1;
+        return (
+          <article
+            className={[
+              "group relative flex flex-col overflow-hidden rounded-2xl border bg-white motion-safe:animate-fade-up",
+              featured
+                ? "border-accent/40 shadow-featured ring-1 ring-accent/25 md:col-span-2"
+                : "border-line shadow-card",
+              "transition duration-300 ease-out hover:-translate-y-1 hover:shadow-card-hover",
+            ].join(" ")}
+            style={{ animationDelay: `${80 + index * 55}ms` }}
+            aria-label={`Rank ${player.rank}: ${player.name}`}
+          >
+            <div
+              className={[
+                "pointer-events-none absolute right-3 top-3 select-none font-display text-7xl leading-none tracking-tight text-accent/15 transition group-hover:text-accent/25",
+                featured ? "text-accent/25 group-hover:text-accent/35" : "",
+              ].join(" ")}
+              aria-hidden
+            >
+              {String(player.rank).padStart(2, "0")}
+            </div>
+
+            <div className="relative flex flex-1 flex-col sm:flex-row">
+              <div
+                className={[
+                  "relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-gradient-to-br from-zinc-100 to-zinc-200 sm:aspect-auto sm:h-auto sm:w-36 md:w-44",
+                  featured ? "sm:w-40 md:w-48" : "",
+                ].join(" ")}
+              >
+                <img
+                  src={player.imageUrl}
+                  alt=""
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  loading="lazy"
+                  width={400}
+                  height={400}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent sm:bg-gradient-to-r" />
+                <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-accent shadow-sm ring-1 ring-black/5">
+                  {player.position}
+                </span>
+              </div>
+
+              <div className="relative flex flex-1 flex-col p-4 sm:p-5">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-md bg-accent px-2 font-display text-xl leading-none text-white">
+                    {player.rank}
+                  </span>
+                  <span className="rounded-full border border-line bg-paper px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                    {player.tag}
+                  </span>
+                  {featured ? (
+                    <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                      Featured
+                    </span>
+                  ) : null}
+                </div>
+
+                <h3 className="font-sans text-xl font-bold tracking-tight text-ink md:text-2xl">
+                  {player.name}
+                </h3>
+                <p className="mt-0.5 font-serif text-base italic text-muted">{player.school}</p>
+
+                <p className="mt-3 font-sans text-sm leading-relaxed text-muted md:text-[15px]">
+                  {player.blurb}
+                </p>
+
+                <p className="mt-auto pt-4 text-[11px] font-medium uppercase tracking-widest text-zinc-400">
+                  {sectionId.toUpperCase()} board
+                </p>
+              </div>
+            </div>
+          </article>
+        );
+      }
+
+      function PositionSection({ section, globalStartIndex }) {
+        return (
+          <section
+            id={section.id}
+            className="scroll-mt-28 border-t border-line bg-white/60 py-14 md:py-20"
+          >
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+              <header className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <div className="mb-2 flex flex-wrap items-center gap-3">
+                    <span className="rounded border border-accent/30 bg-accent/5 px-2 py-0.5 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+                      Top 5
+                    </span>
+                    <span className="font-sans text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                      Position rankings
+                    </span>
+                  </div>
+                  <h2 className="font-display text-4xl tracking-wide text-ink md:text-5xl">{section.title}</h2>
+                  <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-muted md:text-xl">
+                    {section.intro}
+                  </p>
+                </div>
+                <a
+                  href="#top"
+                  className="inline-flex w-fit items-center gap-2 rounded-md border border-line bg-white px-3 py-2 text-xs font-semibold uppercase tracking-widest text-ink shadow-sm transition hover:border-accent/40 hover:text-accent"
+                >
+                  Back to top
+                </a>
+              </header>
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-2">
+                {section.players.map((p, i) => (
+                  <PlayerCard
+                    key={p.name}
+                    player={p}
+                    sectionId={section.id}
+                    index={globalStartIndex + i}
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function App() {
+        const navItems = useMemo(
+          () => POSITION_SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.label })),
+          []
+        );
+
+        let idx = 0;
+        const sectionsWithIndex = POSITION_SECTIONS.map((s) => {
+          const start = idx;
+          idx += s.players.length;
+          return { section: s, start };
+        });
+
+        return (
+          <div className="min-h-screen">
+            <a
+              href="#main"
+              className="absolute left-[-10000px] top-auto z-[100] h-px w-px overflow-hidden whitespace-nowrap focus:left-4 focus:top-4 focus:h-auto focus:w-auto focus:overflow-visible focus:whitespace-normal focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
+            >
+              Skip to content
+            </a>
+
+            <header
+              id="top"
+              className="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-md"
+            >
+              <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+                <a href="#top" className="group flex items-baseline gap-2">
+                  <span className="font-display text-2xl tracking-wide text-ink transition group-hover:text-accent md:text-3xl">
+                    Adrian Charania
+                  </span>
+                  <span className="hidden font-sans text-[10px] font-semibold uppercase tracking-widest text-zinc-400 sm:inline">
+                    2026 Draft
+                  </span>
+                </a>
+                <nav className="flex flex-wrap items-center justify-end gap-1 sm:gap-2" aria-label="Position jump links">
+                  {navItems.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="rounded-md px-2.5 py-1.5 font-sans text-xs font-bold uppercase tracking-wider text-ink transition hover:bg-accent hover:text-white sm:px-3"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </header>
+
+            <main id="main">
+              <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-white via-paper to-paper">
+                <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-zinc-200/60 blur-3xl" />
+
+                <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pb-20 md:pt-16 lg:px-8">
+                  <p className="motion-safe:animate-fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-muted shadow-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+                    Independent draft coverage
+                  </p>
+                  <h1 className="motion-safe:animate-fade-up max-w-4xl font-display text-5xl leading-[0.95] tracking-wide text-ink sm:text-6xl md:text-7xl lg:text-8xl">
+                    Adrian Charania’s 2026 Draft Position Rankings
+                  </h1>
+                  <p
+                    className="motion-safe:animate-fade-up mt-5 max-w-2xl font-serif text-xl italic leading-snug text-muted md:text-2xl"
+                    style={{ animationDelay: "90ms" }}
+                  >
+                    Top 5 prospects at each position
+                  </p>
+                  <p
+                    className="motion-safe:animate-fade-up mt-8 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ink"
+                    style={{ animationDelay: "160ms" }}
+                  >
+                    By Adrian Charania
+                  </p>
+                  <div
+                    className="motion-safe:animate-fade-up mt-10 flex flex-wrap gap-3"
+                    style={{ animationDelay: "220ms" }}
+                  >
+                    <a
+                      href="#qb"
+                      className="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 font-sans text-sm font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-accent-dark"
+                    >
+                      Start with QB
+                    </a>
+                    <a
+                      href="#te"
+                      className="inline-flex items-center justify-center rounded-md border-2 border-ink bg-transparent px-5 py-2.5 font-sans text-sm font-bold uppercase tracking-wider text-ink transition hover:bg-ink hover:text-white"
+                    >
+                      Jump to TE
+                    </a>
+                  </div>
+                </div>
+              </section>
+
+              {sectionsWithIndex.map(({ section, start }) => (
+                <PositionSection key={section.id} section={section} globalStartIndex={start} />
+              ))}
+            </main>
+
+            <footer className="border-t border-line bg-white py-10">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                  <p className="max-w-2xl font-serif text-sm leading-relaxed text-muted">
+                    Rankings are subjective and for entertainment/editorial use.
+                  </p>
+                  <p className="font-sans text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                    © {new Date().getFullYear()} Adrian Charania — Fictional analyst brand
+                  </p>
+                </div>
+              </div>
+            </footer>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
